@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sorry</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="page-header">
+  <h1>Sorry</h1>
+  <p class="subtitle">Riot account activity + VALORANT competitive leaderboard viewer</p>
+</header>
+
+<div class="controls">
+  <label>
+    Act
+    <select id="act-select"></select>
+  </label>
+  <label>
+    Region
+    <select id="region-select">
+      <option value="na" selected>North America</option>
+      <option value="eu">Europe</option>
+      <option value="ap">Asia Pacific</option>
+      <option value="kr">Korea</option>
+      <option value="latam">Latin America</option>
+      <option value="br">Brazil</option>
+    </select>
+  </label>
+  <label>
+    Platform
+    <select id="platform-select">
+      <option value="pc" selected>PC</option>
+      <option value="console">Console</option>
+    </select>
+  </label>
+  <label>
+    Show
+    <select id="size-select">
+      <option value="25">Top 25</option>
+      <option value="50">Top 50</option>
+      <option value="100" selected>Top 100</option>
+      <option value="200">Top 200</option>
+      <option value="300">Top 300</option>
+    </select>
+  </label>
+  <button id="load-btn">Load</button>
+</div>
+
+<p id="status-text">Pick your options and click Load.</p>
+
+<div class="table-wrap">
+  <table id="board-table">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Tier</th>
+        <th>RR</th>
+        <th>Wins</th>
+        <th>Last Played</th>
+        <th>Tracker</th>
+      </tr>
+    </thead>
+    <tbody id="board-body">
+      <tr><td colspan="7">No data loaded yet.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="note">
+  Click any player row to scan the Riot account across VALORANT PC, VALORANT Console, League of Legends, and TFT, then compare the newest activity and show VALORANT rank history.
+  The Tracker button looks up the player's current Riot ID by their account ID before opening
+  tracker.gg, so it still works for players who've renamed since an older act's leaderboard was recorded
+  (tracker.gg itself only supports profile links by name, not account ID, so this lookup happens
+  automatically each time you click).
+  Data via the unofficial <a href="https://docs.henrikdev.xyz/valorant" target="_blank" rel="noopener">HenrikDev VALORANT API</a> — not endorsed by Riot Games.
+  If a player has match history sharing turned off, a game may be unavailable. League/TFT require a Riot API key in .env as RIOT_API_KEY.
+  Players who've hidden their name on the leaderboard show as "Hidden Player" and have no tracker link.
+  Seasons after Episode 9 may not be queryable by act yet — use "Current act" for those.
+</p>
+
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
